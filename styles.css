@@ -251,6 +251,8 @@ h1, h2, h3 { margin: 0; }
 .bp-why-t { margin: 0 0 6px; font: 700 26px/1.1 var(--disp); color: var(--text); }
 .bp-why p:not(.bp-why-t) { margin: 0; font-size: 17px; line-height: 1.55; color: #dfe5ea; }
 .bp-stats li:last-child b { font-size: 32px; }
+.btn-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; vertical-align: -4px; margin-inline-end: 8px; }
+#oneshot .bp-why { margin-top: 0; }
 .bp-side { display: flex; flex-direction: column; border-inline-start: 1px solid var(--line); padding-inline-start: 40px; }
 .bp-fit-t { margin: 0 0 10px; font: 700 15px/1.3 var(--body); letter-spacing: .06em; color: var(--accent); }
 .bp-fit { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
