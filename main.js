@@ -3,7 +3,7 @@
    ========================================================== */
 const SITE_CONFIG = {
   // WhatsApp number in international format, digits only
-  whatsapp: "972538899272",
+  whatsapp: "972557244525",
   email: "sisidigital.bh@gmail.com",
 };
 
@@ -63,7 +63,27 @@ const SITE_CONFIG = {
   });
 
   /* ---------- audience tabs ---------- */
-  $$('#f-type input[name="type"]').forEach((r) => r.addEventListener("change", () => { $("#contact-form").dataset.picked = "1"; }));
+  // two booking cards (lecture / social action), each with its own options and details form
+  const typeRadios = () => $$('.book-card input[name="type"]');
+  const findRadio = (value) => typeRadios().find((r) => r.value === value);
+  const book = $("#book");
+  if (book) book.classList.add("js-pick");
+  // the details form of a card opens only once an option in that card is picked
+  const openCard = (radio, scroll) => {
+    const card = radio.form;
+    const first = !card.classList.contains("picked");
+    card.classList.add("picked");
+    if (scroll && first) requestAnimationFrame(() => scrollToEl($(".book-fields", card), 90));
+  };
+  typeRadios().forEach((r) => r.addEventListener("change", () => {
+    r.form.dataset.picked = "1";
+    openCard(r, window.matchMedia("(max-width: 960px)").matches);
+  }));
+  const scrollToEl = (el, extra = 0) => {
+    const top = el.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 16 - extra;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+  $$(".to-social").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); scrollToEl($("#form-social")); }));
   $$("[data-tabs]").forEach((group) => {
     const tabs = $$("[data-tab]", group);
     const panels = $$("[data-panel]", group);
@@ -76,9 +96,8 @@ const SITE_CONFIG = {
       panels.forEach((p) => { p.hidden = p.dataset.panel !== tab.dataset.tab; });
       // the audience chosen here is already ticked in the booking form (unless the visitor picked one there)
       const cta = $(`[data-panel="${tab.dataset.tab}"] [data-audience]`, group);
-      const radio = cta && $$('#f-type input[name="type"]').find((r) => r.value === cta.dataset.audience);
-      const form = $("#contact-form");
-      if (radio && form && form.dataset.picked !== "1") radio.checked = true;
+      const radio = cta && findRadio(cta.dataset.audience);
+      if (radio && radio.form.dataset.picked !== "1") { radio.checked = true; openCard(radio, false); }
     };
     group.selectTab = select;
     tabs.forEach((t, i) => {
@@ -131,67 +150,73 @@ const SITE_CONFIG = {
 
   /* ---------- buttons that preselect the audience in the form ---------- */
   $$("[data-audience]").forEach((a) =>
-    a.addEventListener("click", () => {
-      const radio = $$('#f-type input[name="type"]').find((r) => r.value === a.dataset.audience);
-      if (radio) radio.checked = true;
-      const msg = $("#f-msg");
+    a.addEventListener("click", (e) => {
+      const radio = findRadio(a.dataset.audience);
+      if (!radio) return;
+      e.preventDefault();
+      radio.checked = true;
+      openCard(radio, false);
+      const msg = radio.form.elements.message;
       if (msg && a.dataset.msg && (!msg.value.trim() || msg.dataset.auto === "1")) { msg.value = a.dataset.msg; msg.dataset.auto = "1"; }
+      scrollToEl(radio.form);
     })
   );
 
-  /* ---------- contact form ---------- */
-  const form = $("#contact-form");
-  const status = $("#form-status");
-  const sendEmail = $("#send-email");
-
-  const collect = () => {
-    const d = Object.fromEntries(new FormData(form).entries());
-    const nameBad = !String(d.name || "").trim();
-    const phoneBad = String(d.phone || "").replace(/\D/g, "").length < 9;
-    const email = String(d.email || "").trim();
-    const emailBad = !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    form.elements.name.closest(".field").classList.toggle("invalid", nameBad);
-    form.elements.phone.closest(".field").classList.toggle("invalid", phoneBad);
-    form.elements.email.closest(".field").classList.toggle("invalid", emailBad);
-    if (nameBad || phoneBad) {
-      status.textContent = nameBad ? "נא למלא שם וטלפון כדי שנוכל לחזור אליכם." : "נראה שמספר הטלפון חסר או קצר מדי.";
-      (nameBad ? form.elements.name : form.elements.phone).focus();
-      return null;
-    }
-    if (emailBad) {
-      status.textContent = "נראה שכתובת הדוא״ל לא תקינה.";
-      form.elements.email.focus();
-      return null;
-    }
-    return [
-      "היי שמחה, אשמח לפרטים על הרצאה / שיתוף פעולה 🙂",
-      `שם: ${d.name}`,
-      d.org && `ארגון / חברה: ${d.org}`,
-      d.role && `תפקיד: ${d.role}`,
-      `טלפון: ${d.phone}`,
-      email && `דוא״ל: ${email}`,
-      d.type && `קהל: ${d.type}`,
-      d.size && `מספר משתתפים משוער: ${d.size}`,
-      d.date && `מועד מבוקש: ${d.date}`,
-      d.message && `פרטים נוספים: ${d.message}`,
-    ].filter(Boolean).join("\n");
+  /* ---------- contact forms ---------- */
+  const KIND = {
+    lecture: { hello: "היי שמחה, אשמח לפרטים על הרצאה 🙂", subject: "הזמנת הרצאה | שמחה לביא", type: "קהל" },
+    social: { hello: "היי שמחה, אשמח לדבר על שיתוף פעולה / עשייה חברתית 🙂", subject: "שיתוף פעולה / עשייה חברתית | שמחה לביא", type: "במה מדובר" },
   };
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const text = collect();
-    if (!text) return;
-    status.textContent = "פותחים וואטסאפ...";
-    window.open(`https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  $$(".book-card").forEach((form) => {
+    const kind = KIND[form.dataset.kind] || KIND.lecture;
+    const status = $(".form-status", form);
+    const collect = () => {
+      const d = Object.fromEntries(new FormData(form).entries());
+      const nameBad = !String(d.name || "").trim();
+      const phoneBad = String(d.phone || "").replace(/\D/g, "").length < 9;
+      const email = String(d.email || "").trim();
+      const emailBad = !!email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      form.elements.name.closest(".field").classList.toggle("invalid", nameBad);
+      form.elements.phone.closest(".field").classList.toggle("invalid", phoneBad);
+      form.elements.email.closest(".field").classList.toggle("invalid", emailBad);
+      if (nameBad || phoneBad) {
+        status.textContent = nameBad ? "נא למלא שם וטלפון כדי שנוכל לחזור אליכם." : "נראה שמספר הטלפון חסר או קצר מדי.";
+        (nameBad ? form.elements.name : form.elements.phone).focus();
+        return null;
+      }
+      if (emailBad) {
+        status.textContent = "נראה שכתובת הדוא״ל לא תקינה.";
+        form.elements.email.focus();
+        return null;
+      }
+      return [
+        kind.hello,
+        `שם: ${d.name}`,
+        d.org && `ארגון / חברה: ${d.org}`,
+        d.role && `תפקיד: ${d.role}`,
+        `טלפון: ${d.phone}`,
+        email && `דוא״ל: ${email}`,
+        d.type && `${kind.type}: ${d.type}`,
+        d.size && `מספר משתתפים משוער: ${d.size}`,
+        d.date && `מועד מבוקש: ${d.date}`,
+        d.message && `פרטים נוספים: ${d.message}`,
+      ].filter(Boolean).join("\n");
+    };
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = collect();
+      if (!text) return;
+      status.textContent = "פותחים וואטסאפ...";
+      window.open(`https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+    $("[data-send-email]", form).addEventListener("click", () => {
+      const text = collect();
+      if (!text) return;
+      status.textContent = "פותחים את תוכנת המייל...";
+      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(kind.subject)}&body=${encodeURIComponent(text)}`;
+    });
   });
 
-  sendEmail.addEventListener("click", () => {
-    const text = collect();
-    if (!text) return;
-    status.textContent = "פותחים את תוכנת המייל...";
-    const subject = encodeURIComponent("הזמנת הרצאה | שמחה לביא");
-    window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${encodeURIComponent(text)}`;
-  });
   /* ---------- intro slideshow ---------- */
   const show = $("[data-show]");
   if (show) {
