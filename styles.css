@@ -261,13 +261,14 @@ h1, h2, h3 { margin: 0; }
 
 /* ---------- contact ---------- */
 .contact { margin-top: 90px; padding: 90px 0 110px; border-top: 1px solid var(--line); }
-.contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: minmax(240px, .6fr) 1.4fr; gap: 48px; align-items: start; }
+.contact-head { position: sticky; top: 100px; }
+.contact-head h2 { font-size: clamp(38px, 4.2vw, 58px); line-height: 1.02; }
 .direct { list-style: none; margin: 0; padding: 0; }
 .direct a { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 18px; }
 .direct svg { flex: none; width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .direct a:hover { color: var(--accent); }
-.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--bg2); border: 1px solid var(--line); padding: clamp(20px, 3vw, 32px); }
-.contact-form > * { min-width: 0; }
+
 .field { display: flex; flex-direction: column; gap: 7px; }
 .full { grid-column: 1 / -1; }
 .field label, .field-label { font: 600 15px/1.2 var(--body); color: var(--text); }
@@ -280,6 +281,28 @@ h1, h2, h3 { margin: 0; }
 .field input::placeholder { color: rgba(236, 234, 228, .38); }
 .field.invalid input { border-color: #e08a7a; }
 .picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.book { display: grid; gap: 22px; scroll-margin-top: 90px; }
+.book-card { display: grid; grid-template-columns: minmax(200px, .8fr) 1.6fr; background: var(--bg2); border: 1px solid var(--line); border-top: 3px solid var(--accent); scroll-margin-top: 90px; }
+.book-pick { padding: 24px 22px; border-inline-end: 1px solid var(--line); }
+.book-pick .picker { flex-direction: column; align-items: stretch; }
+.book-pick .picker span { display: block; }
+.book-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; padding: 24px 22px; align-content: start; }
+.book-fields > * { min-width: 0; }
+/* details open only after an option is picked */
+.js-pick .book-card:not(.picked) { grid-template-columns: 1fr; }
+.js-pick .book-card:not(.picked) .book-fields { display: none; }
+.js-pick .book-card:not(.picked) .book-pick { border-inline-end: 0; border-bottom: 0; }
+.js-pick .book-card:not(.picked) .book-pick .picker { flex-direction: row; flex-wrap: wrap; }
+.js-pick .book-card.picked .book-fields { animation: fields-in .35s ease; }
+@keyframes fields-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.pick-t { margin: 0; font: 700 21px/1.2 var(--body); color: var(--text); }
+.pick-q { margin: 4px 0 14px; font: 600 15px/1.3 var(--body); color: var(--accent); }
+.book-fields .pick-q { margin: 0; }
+.contact-direct { margin-top: 56px; }
+.contact-direct .direct { display: flex; flex-wrap: wrap; gap: 0 34px; border-top: 1px solid var(--line); }
+.contact-direct .direct a { border-bottom: 0; font-size: 16px; }
+.to-social { display: inline-flex; align-items: center; gap: 10px; margin: 6px 0 22px; font-weight: 700; font-size: 18px; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.to-social:hover { opacity: .8; }
 .picker label { position: relative; cursor: pointer; }
 .picker input { position: absolute; opacity: 0; pointer-events: none; }
 .picker span { display: inline-block; padding: 10px 15px; border: 1px solid var(--line); font: 600 15px/1.2 var(--body); transition: background .2s, color .2s, border-color .2s; }
@@ -347,6 +370,13 @@ h1, h2, h3 { margin: 0; }
   .bp-stats li:last-child { grid-column: 1 / -1; }
   .proj-cta .btn { width: 100%; }
   .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  .contact-head { display: none; }
+  .book-card { grid-template-columns: 1fr; }
+  .book-pick { border-inline-end: 0; border-bottom: 1px solid var(--line); padding: 20px 16px; }
+  .book-pick .picker span { padding: 13px 15px; font-size: 16px; }
+  .book-fields { grid-template-columns: 1fr; padding: 20px 16px; }
+  .contact-direct { margin-top: 40px; }
+  .contact-direct .direct { display: block; }
 
   .sticky-cta {
     display: flex; justify-content: center; align-items: center; text-align: center;
