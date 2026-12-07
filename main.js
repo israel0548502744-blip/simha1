@@ -69,8 +69,19 @@ const SITE_CONFIG = {
   const book = $("#book");
   if (book) book.classList.add("js-pick");
   // the details form of a card opens only once an option in that card is picked
+  // "לחצו לפרטים": opens a card's options; picking an option then opens its details form
+  const setOpen = (card, on) => {
+    card.classList.toggle("open", on);
+    const b = $(".pick-toggle", card);
+    if (b) b.setAttribute("aria-expanded", String(on));
+  };
+  $$(".book-card .pick-toggle").forEach((b) => b.addEventListener("click", () => {
+    const card = b.closest(".book-card");
+    setOpen(card, !card.classList.contains("open"));
+  }));
   const openCard = (radio, scroll) => {
     const card = radio.form;
+    setOpen(card, true);
     const first = !card.classList.contains("picked");
     card.classList.add("picked");
     if (scroll && first) requestAnimationFrame(() => scrollToEl($(".book-fields", card), 90));
@@ -83,7 +94,7 @@ const SITE_CONFIG = {
     const top = el.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 16 - extra;
     window.scrollTo({ top, behavior: "smooth" });
   };
-  $$(".to-social").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); scrollToEl($("#form-social")); }));
+  $$(".to-social").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const c = $("#form-social"); setOpen(c, true); scrollToEl(c); }));
   $$("[data-tabs]").forEach((group) => {
     const tabs = $$("[data-tab]", group);
     const panels = $$("[data-panel]", group);
@@ -165,7 +176,7 @@ const SITE_CONFIG = {
   /* ---------- contact forms ---------- */
   const KIND = {
     lecture: { hello: "היי שמחה, אשמח לפרטים על הרצאה 🙂", subject: "הזמנת הרצאה | שמחה לביא", type: "קהל" },
-    social: { hello: "היי שמחה, אשמח לדבר על שיתוף פעולה / עשייה חברתית 🙂", subject: "שיתוף פעולה / עשייה חברתית | שמחה לביא", type: "במה מדובר" },
+    social: { hello: "היי שמחה, אשמח לדבר על שיתוף פעולה / עשייה חברתית 🙂", subject: "שיתוף פעולה / עשייה חברתית | שמחה לביא", type: "פרויקט" },
   };
   $$(".book-card").forEach((form) => {
     const kind = KIND[form.dataset.kind] || KIND.lecture;
