@@ -94,6 +94,11 @@ const SITE_CONFIG = {
     const top = el.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 16 - extra;
     window.scrollTo({ top, behavior: "smooth" });
   };
+  $$("[data-open]").forEach((a) => a.addEventListener("click", (e) => {
+    const c = document.getElementById(a.dataset.open);
+    if (!c) return;
+    e.preventDefault(); setOpen(c, true); scrollToEl(c);
+  }));
   $$(".to-social").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const c = $("#form-social"); setOpen(c, true); scrollToEl(c); }));
   $$("[data-tabs]").forEach((group) => {
     const tabs = $$("[data-tab]", group);
