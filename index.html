@@ -112,7 +112,7 @@
   <link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261207a">
+  <link rel="stylesheet" href="styles.css?v=20261207b">
 </head>
 <body>
 
@@ -388,13 +388,17 @@
     <div class="book" id="book">
       <form class="book-card contact-form" id="form-lecture" data-kind="lecture" novalidate>
         <div class="book-pick">
-          <p class="pick-t" id="pl-t">הזמנת הרצאה</p>
+          <p class="pick-lead">אני רוצה להזמין הרצאה</p>
+          <button type="button" class="pick-toggle" aria-expanded="false" aria-controls="pl-body"><span class="pick-t" id="pl-t">הזמנת הרצאה</span><span class="pick-cta">לחצו לפרטים</span></button>
+          <div class="pick-body" id="pl-body">
           <p class="pick-q">מי הקהל?</p>
           <div class="picker" role="radiogroup" aria-labelledby="pl-t">
             <label><input type="radio" name="type" value="חברות ו-HR"><span>חברות ו-HR</span></label>
             <label><input type="radio" name="type" value="משרד החינוך / בתי ספר / יועצים"><span>משרד החינוך / בתי ספר / יועצים</span></label>
             <label><input type="radio" name="type" value="רשויות ומשרדי ממשלה"><span>רשויות ומשרדי ממשלה</span></label>
             <label><input type="radio" name="type" value="נוער וצעירים"><span>נוער וצעירים</span></label>
+            <label><input type="radio" name="type" value="הרצאה – אחר"><span>אחר</span></label>
+          </div>
           </div>
         </div>
         <div class="book-fields">
@@ -417,12 +421,16 @@
 
       <form class="book-card contact-form" id="form-social" data-kind="social" novalidate>
         <div class="book-pick">
-          <p class="pick-t" id="ps-t">שיתוף פעולה / עשייה חברתית</p>
-          <p class="pick-q">במה מדובר?</p>
+          <p class="pick-lead">אני רוצה לשתף פעולה</p>
+          <button type="button" class="pick-toggle" aria-expanded="false" aria-controls="ps-body"><span class="pick-t" id="ps-t">שיתוף פעולה / עשייה חברתית</span><span class="pick-cta">לחצו לפרטים</span></button>
+          <div class="pick-body" id="ps-body">
+          <p class="pick-q">בחרו פרויקט</p>
           <div class="picker" role="radiogroup" aria-labelledby="ps-t">
             <label><input type="radio" name="type" value="יוצרות מציאות – הטמעת הפרויקט"><span>יוצרות מציאות</span></label>
             <label><input type="radio" name="type" value="שירותי ONE SHOT"><span>שירותי ONE SHOT</span></label>
             <label><input type="radio" name="type" value="להתארח בפודקאסט ״הקול (לא) פשוט״"><span>להתארח בפודקאסט ״הקול (לא) פשוט״</span></label>
+            <label><input type="radio" name="type" value="שיתוף פעולה – אחר"><span>אחר</span></label>
+          </div>
           </div>
         </div>
         <div class="book-fields">
@@ -475,6 +483,6 @@
 
 <a href="#book" class="sticky-cta">להזמנת הרצאה / שיתוף פעולה</a>
 
-<script src="main.js?v=20261207a"></script>
+<script src="main.js?v=20261207b"></script>
 </body>
 </html>
