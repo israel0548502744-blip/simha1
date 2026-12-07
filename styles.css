@@ -296,6 +296,16 @@ h1, h2, h3 { margin: 0; }
 .js-pick .book-card.picked .book-fields { animation: fields-in .35s ease; }
 @keyframes fields-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .pick-t { margin: 0; font: 700 21px/1.2 var(--body); color: var(--text); }
+.pick-lead { margin: 0 0 10px; font: 600 15px/1.3 var(--body); color: var(--muted, var(--accent)); }
+.pick-toggle { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.pick-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.pick-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--text); color: var(--bg); font: 700 15px/1 var(--body); white-space: nowrap; }
+.pick-cta::after { content: "⌄"; font-size: 16px; line-height: .6; transition: transform .2s; }
+.pick-toggle[aria-expanded="true"] .pick-cta::after { transform: rotate(180deg); }
+.pick-toggle:hover .pick-cta { opacity: .88; }
+.pick-body { margin-top: 16px; }
+.js-pick .book-card:not(.open) .pick-body { display: none; }
+.js-pick .book-card:not(.open) .book-fields { display: none; }
 .pick-q { margin: 4px 0 14px; font: 600 15px/1.3 var(--body); color: var(--accent); }
 .book-fields .pick-q { margin: 0; }
 .contact-direct { margin-top: 56px; }
@@ -374,6 +384,7 @@ h1, h2, h3 { margin: 0; }
   .book-card { grid-template-columns: 1fr; }
   .book-pick { border-inline-end: 0; border-bottom: 1px solid var(--line); padding: 20px 16px; }
   .book-pick .picker span { padding: 13px 15px; font-size: 16px; }
+  .js-pick .book-card:not(.picked) .book-pick .picker { flex-direction: column; }
   .book-fields { grid-template-columns: 1fr; padding: 20px 16px; }
   .contact-direct { margin-top: 40px; }
   .contact-direct .direct { display: block; }
