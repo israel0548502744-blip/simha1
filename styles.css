@@ -430,3 +430,21 @@ h1, h2, h3 { margin: 0; }
   .banner-proj { grid-template-columns: 1fr; gap: 26px; }
   .bp-side { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-top: 22px; }
 }
+
+/* project logos (badge at the bottom corner of the banner) + podcast banner */
+.banner-proj { position: relative; }
+.bp-badge { position: absolute; left: 30px; bottom: 28px; z-index: 1; width: 92px; height: 92px; pointer-events: none; }
+.bp-badge-round { width: 104px; height: 104px; left: 24px; bottom: 22px; object-fit: contain; filter: drop-shadow(0 6px 16px rgba(0,0,0,.35)); }
+.has-badge .bp-side .proj-cta { padding-inline-end: 120px; }
+.bp-social { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.ylogo { --s: 92px; width: var(--s); height: var(--s); border-radius: 14px; background: #131b27; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--s) * .05); box-shadow: 0 0 0 1px rgba(236,234,228,.18), 0 8px 22px rgba(0,0,0,.35); }
+.ylogo svg { display: block; width: 62%; height: auto; }
+.ylogo b { font: 700 calc(var(--s) * .2)/1 var(--disp); color: #fff; white-space: nowrap; letter-spacing: .01em; }
+.st-img .st-logo { --s: 120px; position: absolute; left: 28px; bottom: 28px; z-index: 2; }
+@media (max-width: 960px) {
+  .has-badge { padding-bottom: 124px; }
+  .has-badge .bp-side .proj-cta { padding-inline-end: 0; }
+  .bp-badge { --s: 76px; width: 76px; height: 76px; left: 22px; bottom: 26px; }
+  .bp-badge-round { width: 88px; height: 88px; left: 18px; bottom: 20px; }
+  .st-img .st-logo { --s: 80px; left: 14px; top: 14px; bottom: auto; }
+}
