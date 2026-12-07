@@ -164,6 +164,23 @@ const SITE_CONFIG = {
     if (document.readyState === "complete") jump(); else window.addEventListener("load", jump, { once: true });
   }
 
+  /* ---------- "להזמנת הרצאה": straight to the details fields of the lecture form ---------- */
+  const goFields = (card) => {
+    const f = $(".book-fields", card) || card;
+    requestAnimationFrame(() => {
+      scrollToEl(f);
+      setTimeout(() => { const n = card.elements.name; if (n && !n.value) n.focus({ preventScroll: true }); }, 650);
+    });
+  };
+  $("[data-book]").forEach((a) => a.addEventListener("click", (e) => {
+    const card = $("#form-lecture");
+    if (!card) return;
+    e.preventDefault();
+    setOpen(card, true);
+    card.classList.add("picked");
+    goFields(card);
+  }));
+
   /* ---------- buttons that preselect the audience in the form ---------- */
   $$("[data-audience]").forEach((a) =>
     a.addEventListener("click", (e) => {
@@ -174,7 +191,7 @@ const SITE_CONFIG = {
       openCard(radio, false);
       const msg = radio.form.elements.message;
       if (msg && a.dataset.msg && (!msg.value.trim() || msg.dataset.auto === "1")) { msg.value = a.dataset.msg; msg.dataset.auto = "1"; }
-      scrollToEl(radio.form);
+      goFields(radio.form);
     })
   );
 

@@ -448,3 +448,9 @@ h1, h2, h3 { margin: 0; }
   .bp-badge-round { width: 88px; height: 88px; left: 18px; bottom: 20px; }
   .st-img .st-logo { --s: 80px; left: 14px; top: 14px; bottom: auto; }
 }
+
+/* "להזמנת הרצאה" in every section */
+.st-txt .st-book { margin-top: 16px; }
+.st-txt .st-cta + .st-book { margin-inline-start: 10px; }
+.sec-book { display: flex; justify-content: center; margin-top: 32px; }
+@media (max-width: 960px) { .st-txt .st-cta + .st-book { margin-inline-start: 0; } .st-txt .st-book { display: flex; width: 100%; justify-content: center; } }

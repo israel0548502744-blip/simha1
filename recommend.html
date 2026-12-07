@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המלצה על ההרצאה | שמחה לביא</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="אשמח לשמוע איך היה לכם בהרצאה 🙏">
+<meta property="og:description" content="שתי דקות, שלוש שאלות קצרות. ההמלצה שלכם עוזרת לי להגיע לעוד ארגונים.">
+<link rel="icon" href="favicon-96.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0F1C27; --bg2:#15283A; --text:#ECEAE4; --muted:#A3B0BC; --accent:#B9CCDD; --line:rgba(236,234,228,.13); --disp:"Karantina","Assistant",sans-serif; --body:"Assistant",system-ui,Arial,sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.55 var(--body); }
+.wrap { max-width: 640px; margin: 0 auto; padding: 40px 20px 64px; }
+.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+.top a { color: var(--accent); text-decoration: none; font-weight: 700; }
+.brand { font: 700 30px/1 var(--disp); color: var(--text) !important; }
+.k { margin: 0 0 6px; color: var(--accent); font-weight: 700; font-size: 15px; letter-spacing: .06em; }
+h1 { margin: 0 0 12px; font: 700 clamp(44px, 9vw, 64px)/1 var(--disp); }
+.lead { margin: 0 0 30px; color: #dfe5ea; }
+form { background: var(--bg2); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 28px 24px; display: grid; gap: 18px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: grid; gap: 6px; font-weight: 700; font-size: 16px; }
+label small { font-weight: 400; color: var(--muted); font-size: 14px; }
+input, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid rgba(236,234,228,.25); padding: 12px 14px; font: 400 17px/1.4 var(--body); border-radius: 0; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+textarea { min-height: 92px; resize: vertical; }
+.req { color: var(--accent); }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.consent input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+.invalid input, .invalid textarea { border-color: #e8a3a3; }
+button { background: var(--text); color: var(--bg); border: 0; padding: 16px 22px; font: 800 19px/1 var(--body); cursor: pointer; }
+button:hover { background: #fff; }
+.status { min-height: 1.4em; margin: 0; color: var(--accent); font-weight: 600; }
+.note { margin: 22px 0 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } .wrap { padding-top: 28px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><a class="brand" href="/">שמחה לביא</a><a href="/">לאתר ←</a></div>
+  <p class="k">המלצה על ההרצאה</p>
+  <h1>תודה שהייתם איתי!</h1>
+  <p class="lead">אשמח לשמוע איך היה לכם. זה לוקח שתי דקות: שלוש שאלות קצרות, ולחיצה אחת ששולחת לי את ההמלצה בוואטסאפ. ההמלצה שלכם עוזרת לי להגיע לעוד ארגונים.</p>
+
+  <form id="rec" novalidate>
+    <div class="row">
+      <label class="field">שם מלא <span class="req">*</span><input name="name" autocomplete="name" required></label>
+      <label class="field">תפקיד <span class="req">*</span><input name="role" autocomplete="organization-title" placeholder="למשל: מנהלת משאבי אנוש" required></label>
+    </div>
+    <div class="row">
+      <label class="field">ארגון / חברה <span class="req">*</span><input name="org" autocomplete="organization" required></label>
+      <label>איפה ומתי שמעתם את ההרצאה? <input name="when" placeholder="למשל: יום גיבוש, נובמבר 2026"></label>
+    </div>
+    <label class="field">מה הכי נגע בך בהרצאה? <span class="req">*</span><textarea name="q1" required></textarea></label>
+    <label>מה לקחתם איתכם לצוות או לארגון? <small>שינוי, שיחה, תובנה שנשארה</small><textarea name="q2"></textarea></label>
+    <label>למי היית ממליץ/ה על ההרצאה, ולמה? <textarea name="q3"></textarea></label>
+    <label class="consent field"><input type="checkbox" name="ok" required> <span>אני מאשר/ת לפרסם את ההמלצה עם השם, התפקיד ושם הארגון באתר וברשתות החברתיות של שמחה לביא.</span></label>
+    <button type="submit">שליחת ההמלצה בוואטסאפ</button>
+    <p class="status" aria-live="polite"></p>
+  </form>
+  <p class="note">רוצים לצרף לוגו של הארגון או תמונה מההרצאה? אפשר לשלוח אותם באותה שיחת וואטסאפ.</p>
+</main>
+<script>
+(function () {
+  var form = document.getElementById("rec"), status = form.querySelector(".status");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = form.elements, bad = null;
+    ["name", "role", "org", "q1"].forEach(function (k) {
+      var miss = !f[k].value.trim();
+      f[k].closest(".field").classList.toggle("invalid", miss);
+      if (miss && !bad) bad = f[k];
+    });
+    if (bad) { status.textContent = "נא למלא את השדות המסומנים בכוכבית."; bad.focus(); return; }
+    if (!f.ok.checked) { status.textContent = "כדי שאוכל לפרסם את ההמלצה, צריך לסמן את האישור."; f.ok.focus(); return; }
+    var lines = [
+      "המלצה על ההרצאה של שמחה לביא",
+      "שם: " + f.name.value.trim(),
+      "תפקיד: " + f.role.value.trim(),
+      "ארגון: " + f.org.value.trim(),
+      f.when.value.trim() ? ("איפה ומתי: " + f.when.value.trim()) : null,
+      "",
+      "מה הכי נגע בי: " + f.q1.value.trim(),
+      f.q2.value.trim() ? ("מה לקחנו לארגון: " + f.q2.value.trim()) : null,
+      f.q3.value.trim() ? ("למי הייתי ממליץ/ה: " + f.q3.value.trim()) : null,
+      "",
+      "✔ מאשר/ת פרסום עם שם, תפקיד וארגון."
+    ].filter(function (l) { return l !== null; });
+    status.textContent = "פותחים וואטסאפ...";
+    window.open("https://wa.me/972557244525?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
