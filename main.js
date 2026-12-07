@@ -172,7 +172,7 @@ const SITE_CONFIG = {
       setTimeout(() => { const n = card.elements.name; if (n && !n.value) n.focus({ preventScroll: true }); }, 650);
     });
   };
-  $("[data-book]").forEach((a) => a.addEventListener("click", (e) => {
+  $$("[data-book]").forEach((a) => a.addEventListener("click", (e) => {
     const card = $("#form-lecture");
     if (!card) return;
     e.preventDefault();
